@@ -108,6 +108,10 @@ export function buildThreadStartParams(args: {
         params.model = args.mode.model;
     }
 
+    if (args.mode.effort) {
+        params.effort = args.mode.effort;
+    }
+
     return params;
 }
 
@@ -145,6 +149,7 @@ export function buildTurnStartParams(args: {
 
     const collaborationMode = args.mode?.collaborationMode;
     const model = args.overrides?.model ?? args.mode?.model;
+    const effort = args.mode?.effort;
     if (collaborationMode) {
         const settings = model ? { model } : undefined;
         params.collaborationMode = settings
@@ -152,6 +157,10 @@ export function buildTurnStartParams(args: {
             : { mode: collaborationMode };
     } else if (model) {
         params.model = model;
+    }
+
+    if (effort) {
+        params.effort = effort;
     }
 
     return params;

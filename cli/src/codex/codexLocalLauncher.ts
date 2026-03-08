@@ -32,6 +32,7 @@ export async function codexLocalLauncher(session: CodexSession): Promise<'switch
                 sessionId: resumeSessionId,
                 onSessionFound: handleSessionFound,
                 abort: abortSignal,
+                effort: session.effort,
                 codexArgs: session.codexArgs,
                 mcpServers
             });

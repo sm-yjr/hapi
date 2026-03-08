@@ -6,6 +6,7 @@ export interface SpawnSessionOptions {
     approvedNewDirectoryCreation?: boolean
     agent?: 'claude' | 'codex' | 'cursor' | 'gemini' | 'opencode'
     model?: string
+    effort?: 'low' | 'medium' | 'high'
     yolo?: boolean
     token?: string
     sessionType?: 'simple' | 'worktree'

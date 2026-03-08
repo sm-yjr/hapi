@@ -58,7 +58,7 @@ describe('appServerConfig', () => {
         const params = buildTurnStartParams({
             threadId: 'thread-1',
             message: 'hello',
-            mode: { permissionMode: 'read-only', model: 'o3' }
+            mode: { permissionMode: 'read-only', model: 'o3', effort: 'high' }
         });
 
         expect(params.threadId).toBe('thread-1');
@@ -66,6 +66,7 @@ describe('appServerConfig', () => {
         expect(params.approvalPolicy).toBe('never');
         expect(params.sandboxPolicy).toEqual({ type: 'readOnly' });
         expect(params.model).toBe('o3');
+        expect(params.effort).toBe('high');
     });
 
     it('puts collaboration mode in turn params with model settings', () => {

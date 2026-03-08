@@ -28,6 +28,7 @@ export async function codexLocal(opts: {
     sessionId: string | null;
     path: string;
     model?: string;
+    effort?: 'low' | 'medium' | 'high';
     sandbox?: 'read-only' | 'workspace-write' | 'danger-full-access';
     onSessionFound: (id: string) => void;
     codexArgs?: string[];
@@ -42,6 +43,10 @@ export async function codexLocal(opts: {
 
     if (opts.model) {
         args.push('--model', opts.model);
+    }
+
+    if (opts.effort) {
+        args.push('--effort', opts.effort);
     }
 
     if (opts.sandbox) {

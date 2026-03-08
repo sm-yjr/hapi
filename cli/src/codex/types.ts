@@ -10,6 +10,7 @@ export interface CodexSessionConfig {
     cwd?: string;
     'include-plan-tool'?: boolean;
     model?: string;
+    effort?: 'low' | 'medium' | 'high';
     profile?: string;
     sandbox?: 'read-only' | 'workspace-write' | 'danger-full-access';
 }

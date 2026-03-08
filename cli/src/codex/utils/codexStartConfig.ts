@@ -61,5 +61,9 @@ export function buildCodexStartConfig(args: {
         startConfig.model = args.mode.model;
     }
 
+    if (args.mode.effort) {
+        startConfig.effort = args.mode.effort;
+    }
+
     return startConfig;
 }

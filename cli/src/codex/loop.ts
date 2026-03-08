@@ -14,6 +14,7 @@ export type PermissionMode = CodexPermissionMode;
 export interface EnhancedMode {
     permissionMode: PermissionMode;
     model?: string;
+    effort?: 'low' | 'medium' | 'high';
     collaborationMode?: CollaborationMode['mode'];
 }
 
@@ -27,6 +28,7 @@ interface LoopOptions {
     api: ApiClient;
     codexArgs?: string[];
     codexCliOverrides?: CodexCliOverrides;
+    effort?: 'low' | 'medium' | 'high';
     permissionMode?: PermissionMode;
     resumeSessionId?: string;
     onSessionReady?: (session: CodexSession) => void;
@@ -49,6 +51,7 @@ export async function loop(opts: LoopOptions): Promise<void> {
         startingMode,
         codexArgs: opts.codexArgs,
         codexCliOverrides: opts.codexCliOverrides,
+        effort: opts.effort,
         permissionMode: opts.permissionMode ?? 'default'
     });
 
